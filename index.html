@@ -8,15 +8,14 @@
     <script src="js/storage.js"></script>
     <script src="js/data.js"></script>
     <script>
-        // Kiểm tra phiên đăng nhập và tự động điều hướng
-        document.addEventListener('DOMContentLoaded', () => {
-            const currentUser = StorageService.getCurrentUser();
-            if (currentUser) {
-                window.location.replace('pages/dashboard.html');
-            } else {
-                window.location.replace('pages/login.html');
-            }
-        });
+                document.addEventListener('DOMContentLoaded', () => {
+                    const currentUser = StorageService.getCurrentUser();
+                    if (currentUser) {
+                        window.location.replace('pages/dashboard.html');
+                    } else {
+                        window.location.replace('pages/login.html');
+                    }
+                });
     </script>
     <style>
         .redirect-screen {

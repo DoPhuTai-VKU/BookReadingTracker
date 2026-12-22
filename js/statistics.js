@@ -3,37 +3,65 @@ let chartCategoryInstance = null;
 let chartProgressInstance = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initChartModeTabs();
     loadStatisticsPage();
 });
 
-/**
- * Tải toàn bộ dữ liệu phân tích từ Backend API và vẽ biểu đồ
- */
+function initChartModeTabs() {
+    const tabBtns = document.querySelectorAll('.chart-tab-btn');
+    const mplSection = document.getElementById('matplotlibChartsSection');
+    const chartjsSection = document.getElementById('chartjsChartsSection');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const mode = btn.dataset.chartMode;
+            if (mode === 'matplotlib') {
+                if (mplSection) mplSection.style.display = 'grid';
+                if (chartjsSection) chartjsSection.style.display = 'none';
+            } else {
+                if (mplSection) mplSection.style.display = 'none';
+                if (chartjsSection) chartjsSection.style.display = 'grid';
+            }
+        });
+    });
+}
+
 async function loadStatisticsPage() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
 
-    const data = await StorageService.getStatistics();
-    if (!data || !data.success) return;
+    const [data, mplData] = await Promise.all([
+        StorageService.getStatistics(),
+        StorageService.getMatplotlibCharts()
+    ]);
 
-    const summary = data.summary || {};
-    const charts = data.charts || {};
+    if (data && data.success) {
+        const summary = data.summary || {};
+        const charts = data.charts || {};
 
-    // Điền các thẻ tóm tắt
-    document.getElementById('statTotalPages').textContent = (summary.totalPagesRead || 0).toLocaleString('vi-VN');
-    document.getElementById('statAvgPages').textContent = (summary.avgPagesPerDay || 0).toLocaleString('vi-VN');
-    document.getElementById('statReadingDays').textContent = summary.uniqueReadingDays || 0;
-    document.getElementById('statCompletionRate').textContent = `${summary.completionRate || 0}%`;
+        document.getElementById('statTotalPages').textContent = (summary.totalPagesRead || 0).toLocaleString('vi-VN');
+        document.getElementById('statAvgPages').textContent = (summary.avgPagesPerDay || 0).toLocaleString('vi-VN');
+        document.getElementById('statReadingDays').textContent = summary.uniqueReadingDays || 0;
+        document.getElementById('statCompletionRate').textContent = `${summary.completionRate || 0}%`;
 
-    // Vẽ 3 biểu đồ
-    renderPagesByDayChart(charts.pagesByDate || {});
-    renderCategoryChart(charts.categories || {});
-    renderBookProgressChart(charts.bookProgress || []);
+        renderPagesByDayChart(charts.pagesByDate || {});
+        renderCategoryChart(charts.categories || {});
+        renderBookProgressChart(charts.bookProgress || []);
+    }
+
+    if (mplData && mplData.success && mplData.images) {
+        const img1 = document.getElementById('mplPagesByDayImg');
+        const img2 = document.getElementById('mplCategoriesImg');
+        const img3 = document.getElementById('mplBookProgressImg');
+        if (img1 && mplData.images.pagesByDay) img1.src = mplData.images.pagesByDay;
+        if (img2 && mplData.images.categories) img2.src = mplData.images.categories;
+        if (img3 && mplData.images.bookProgress) img3.src = mplData.images.bookProgress;
+    }
 }
 
-/**
- * 1. BIỂU ĐỒ CỘT: SỐ TRANG ĐÃ ĐỌC THEO NGÀY
- */
 function renderPagesByDayChart(pagesByDate) {
     const canvas = document.getElementById('chartPagesByDay');
     if (!canvas) return;
@@ -95,9 +123,6 @@ function renderPagesByDayChart(pagesByDate) {
     });
 }
 
-/**
- * 2. BIỂU ĐỒ TRÒN: PHÂN BỐ THỂ LOẠI SÁCH
- */
 function renderCategoryChart(categoryCount) {
     const canvas = document.getElementById('chartBooksByCategory');
     if (!canvas) return;
@@ -153,9 +178,6 @@ function renderCategoryChart(categoryCount) {
     });
 }
 
-/**
- * 3. BIỂU ĐỒ THANH NGANG: TIẾN ĐỘ TỪNG CUỐN SÁCH
- */
 function renderBookProgressChart(bookProgressList) {
     const canvas = document.getElementById('chartBookProgress');
     if (!canvas) return;

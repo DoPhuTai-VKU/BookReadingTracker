@@ -1,11 +1,7 @@
-/* ===================================================================
-   BOOK READING TRACKER - GLOBAL STYLES (css/style.css)
-   =================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-    /* Color Palette */
+
     --primary: #4f46e5;
     --primary-hover: #4338ca;
     --primary-light: #eef2ff;
@@ -23,7 +19,6 @@
     --info: #3b82f6;
     --info-light: #eff6ff;
 
-    /* Neutrals */
     --bg-main: #f8fafc;
     --bg-card: #ffffff;
     --bg-sidebar: #0f172a;
@@ -37,7 +32,6 @@
     --border-color: #e2e8f0;
     --border-light: #f1f5f9;
 
-    /* Layout & Spacing */
     --sidebar-width: 260px;
     --header-height: 70px;
     --radius-sm: 8px;
@@ -45,13 +39,11 @@
     --radius-lg: 16px;
     --radius-full: 9999px;
 
-    /* Shadows */
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
     --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
 
-    /* Transitions */
     --transition-fast: 0.15s ease;
     --transition-normal: 0.25s ease;
 }
@@ -86,16 +78,11 @@ input, select, textarea {
     font-family: inherit;
 }
 
-/* ===================================================================
-   LAYOUT: SIDEBAR, HEADER & MAIN WRAPPER
-   =================================================================== */
-
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* SIDEBAR */
 .sidebar {
     width: var(--sidebar-width);
     background-color: var(--bg-sidebar);
@@ -269,7 +256,6 @@ input, select, textarea {
     color: #ef4444;
 }
 
-/* MAIN CONTENT AREA */
 .main-wrapper {
     flex: 1;
     margin-left: var(--sidebar-width);
@@ -278,7 +264,6 @@ input, select, textarea {
     min-height: 100vh;
 }
 
-/* HEADER */
 .main-header {
     height: var(--header-height);
     background-color: var(--bg-card);
@@ -346,7 +331,6 @@ input, select, textarea {
     color: var(--text-primary);
 }
 
-/* CONTENT CONTAINER */
 .page-container {
     padding: 2rem;
     flex: 1;
@@ -355,7 +339,6 @@ input, select, textarea {
     margin: 0 auto;
 }
 
-/* PAGE HEADER (inside container) */
 .content-header {
     display: flex;
     align-items: center;
@@ -378,11 +361,6 @@ input, select, textarea {
     margin-top: 0.2rem;
 }
 
-/* ===================================================================
-   COMMON UI COMPONENTS (BUTTONS, CARDS, BADGES, INPUTS)
-   =================================================================== */
-
-/* BUTTONS */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -459,7 +437,6 @@ input, select, textarea {
     background: var(--danger-light);
 }
 
-/* CARDS */
 .card {
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -490,7 +467,6 @@ input, select, textarea {
     padding: 1.5rem;
 }
 
-/* BADGES */
 .badge {
     display: inline-flex;
     align-items: center;
@@ -518,7 +494,6 @@ input, select, textarea {
     color: var(--primary);
 }
 
-/* PROGRESS BAR */
 .progress-container {
     width: 100%;
 }
@@ -551,7 +526,6 @@ input, select, textarea {
     background: linear-gradient(90deg, #10b981, #059669);
 }
 
-/* FORM CONTROLS */
 .form-group {
     margin-bottom: 1.25rem;
 }
@@ -601,7 +575,6 @@ input, select, textarea {
     display: block;
 }
 
-/* TABLES */
 .table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -636,7 +609,6 @@ input, select, textarea {
     background-color: rgba(248, 250, 252, 0.8);
 }
 
-/* EMPTY STATE */
 .empty-state {
     text-align: center;
     padding: 3.5rem 1.5rem;
@@ -668,10 +640,6 @@ input, select, textarea {
     max-width: 400px;
     margin: 0 auto 1.25rem;
 }
-
-/* ===================================================================
-   MODAL COMPONENT
-   =================================================================== */
 
 .modal-backdrop {
     position: fixed;
@@ -751,10 +719,6 @@ input, select, textarea {
     justify-content: flex-end;
     gap: 0.75rem;
 }
-
-/* ===================================================================
-   TOAST NOTIFICATION COMPONENT
-   =================================================================== */
 
 .toast-container {
     position: fixed;
@@ -837,10 +801,6 @@ input, select, textarea {
 .toast.toast-info .toast-icon {
     color: var(--info);
 }
-
-/* ===================================================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
-   =================================================================== */
 
 @media (max-width: 992px) {
     .sidebar {

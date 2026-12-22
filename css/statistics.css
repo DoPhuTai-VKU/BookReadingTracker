@@ -1,7 +1,3 @@
-/* ===================================================================
-   STATISTICS STYLES (css/statistics.css)
-   =================================================================== */
-
 .stats-summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -39,4 +35,58 @@
     .stats-charts-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.chart-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-tabs {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.25rem;
+    gap: 0.25rem;
+}
+
+.chart-tab-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.chart-tab-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-main);
+}
+
+.chart-tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+.mpl-chart-img-wrap {
+    width: 100%;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mpl-chart-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
 }

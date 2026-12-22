@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quản Lý Sách - Book Reading Tracker</title>
-    <!-- Font Awesome -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/books.css">
 </head>
 <body>
 
     <div class="app-layout">
-        <!-- SIDEBAR -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="brand-icon">
@@ -65,9 +65,8 @@
             </div>
         </aside>
 
-        <!-- MAIN WRAPPER -->
         <div class="main-wrapper">
-            <!-- HEADER -->
+
             <header class="main-header">
                 <div class="header-left">
                     <button type="button" id="btnMenuToggle" class="btn-menu-toggle" aria-label="Mở Menu">
@@ -84,9 +83,8 @@
                 </div>
             </header>
 
-            <!-- PAGE CONTAINER -->
             <main class="page-container">
-                <!-- Page Top Actions -->
+
                 <div class="content-header">
                     <div>
                         <h2 class="content-header-title">Danh sách sách theo dõi <span id="booksCountBadge" class="badge badge-category" style="font-size: 0.85rem; vertical-align: middle;">0 cuốn</span></h2>
@@ -97,7 +95,6 @@
                     </button>
                 </div>
 
-                <!-- Toolbar: Search & Filters -->
                 <div class="books-toolbar">
                     <div class="search-box">
                         <i class="fas fa-search search-icon"></i>
@@ -117,17 +114,13 @@
                     </div>
                 </div>
 
-                <!-- Books Grid -->
                 <div id="booksGridContainer" class="books-grid">
-                    <!-- Rendered by books.js -->
+
                 </div>
             </main>
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: THÊM SÁCH MỚI
-         ========================================== -->
     <div id="addBookModal" class="modal-backdrop">
         <div class="modal-box">
             <div class="modal-header">
@@ -173,9 +166,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: CHỈNH SỬA SÁCH
-         ========================================== -->
     <div id="editBookModal" class="modal-backdrop">
         <div class="modal-box">
             <div class="modal-header">
@@ -214,9 +204,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: XÁC NHẬN XÓA SÁCH
-         ========================================== -->
     <div id="deleteBookModal" class="modal-backdrop">
         <div class="modal-box" style="max-width: 440px;">
             <div class="modal-header">
@@ -233,7 +220,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/main.js"></script>

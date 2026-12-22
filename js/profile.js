@@ -3,16 +3,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initProfileForm();
 });
 
-/**
- * Tải thông tin người dùng và các chỉ số tóm tắt từ API
- */
 async function loadUserProfile() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
 
     const initials = getInitials(currentUser.fullName);
 
-    // Cập nhật card đại diện
     const avatarEl = document.getElementById('profileLargeAvatar');
     const nameEl = document.getElementById('profileCardName');
     const emailEl = document.getElementById('profileCardEmail');
@@ -21,7 +17,6 @@ async function loadUserProfile() {
     if (nameEl) nameEl.textContent = currentUser.fullName;
     if (emailEl) emailEl.textContent = currentUser.email;
 
-    // Lấy số liệu thống kê từ API
     const stats = await StorageService.getDashboardStats();
     if (stats) {
         const booksCount = document.getElementById('profileBooksCount');
@@ -30,7 +25,6 @@ async function loadUserProfile() {
         if (pagesCount) pagesCount.textContent = stats.totalPagesRead.toLocaleString('vi-VN');
     }
 
-    // Điền dữ liệu vào form
     const inputFullName = document.getElementById('profileFullName');
     const inputEmail = document.getElementById('profileEmail');
     const inputCreatedAt = document.getElementById('profileCreatedAt');
@@ -42,9 +36,6 @@ async function loadUserProfile() {
     }
 }
 
-/**
- * Xử lý cập nhật thông tin cá nhân
- */
 function initProfileForm() {
     const form = document.getElementById('profileForm');
     if (!form) return;
@@ -64,16 +55,13 @@ function initProfileForm() {
             return;
         }
 
-        // Gọi Backend API cập nhật profile
         const result = await StorageService.updateProfile(newFullName);
 
         if (result && result.success) {
             showToast('Đã cập nhật thông tin cá nhân thành công!', 'success');
 
-            // Cập nhật lại giao diện trang profile
             loadUserProfile();
 
-            // Cập nhật lại Header & Sidebar
             if (typeof initAppShell === 'function') {
                 initAppShell();
             }

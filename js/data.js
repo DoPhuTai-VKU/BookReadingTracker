@@ -6,7 +6,7 @@ const MOCK_DATA = {
             id: DEMO_USER_ID,
             fullName: 'Nguyễn Văn Đọc',
             email: 'demo@reading.com',
-            password: 'password123', // Demo front-end
+            password: 'password123',
             createdAt: '2026-10-01T08:00:00.000Z'
         }
     ],
@@ -58,7 +58,7 @@ const MOCK_DATA = {
         }
     ],
     readingHistory: [
-        // Book 002: Nhà Giả Kim - Đã đọc đủ 228/228 -> Đã hoàn thành
+
         {
             id: 'log_001',
             userId: DEMO_USER_ID,
@@ -87,7 +87,6 @@ const MOCK_DATA = {
             createdAt: '2026-10-25T22:00:00.000Z'
         },
 
-        // Book 001: Atomic Habits - Đọc 190/320 -> Đang đọc (59%)
         {
             id: 'log_004',
             userId: DEMO_USER_ID,
@@ -125,7 +124,6 @@ const MOCK_DATA = {
             createdAt: '2026-10-31T20:00:00.000Z'
         },
 
-        // Book 003: Tâm Lý Học Về Tiền - Đọc 120/384 -> Đang đọc (31%)
         {
             id: 'log_008',
             userId: DEMO_USER_ID,
@@ -145,7 +143,6 @@ const MOCK_DATA = {
             createdAt: '2026-11-02T22:15:00.000Z'
         },
 
-        // Book 004: Clean Code - Đọc 75/464 -> Đang đọc (16%)
         {
             id: 'log_010',
             userId: DEMO_USER_ID,
@@ -158,9 +155,6 @@ const MOCK_DATA = {
     ]
 };
 
-/**
- * Khởi tạo dữ liệu mẫu nếu localStorage chưa có
- */
 function initMockData() {
     const existingUsers = localStorage.getItem('brt_users');
     if (!existingUsers || JSON.parse(existingUsers).length === 0) {
@@ -171,5 +165,4 @@ function initMockData() {
     }
 }
 
-// Tự động kiểm tra và seed khi tải trang
 initMockData();

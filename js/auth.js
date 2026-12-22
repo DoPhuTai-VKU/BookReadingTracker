@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Nếu đã đăng nhập, tự động chuyển về Dashboard
+
     const currentUser = StorageService.getCurrentUser();
     if (currentUser) {
         window.location.href = 'dashboard.html';
@@ -12,9 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initDemoLoginButton();
 });
 
-/**
- * Toggle hiển thị/ẩn mật khẩu
- */
 function initPasswordToggles() {
     const toggleButtons = document.querySelectorAll('.btn-toggle-password');
     toggleButtons.forEach(btn => {
@@ -40,9 +37,6 @@ function initPasswordToggles() {
     });
 }
 
-/**
- * Hiển thị thông báo trên Auth card
- */
 function setAuthAlert(elementId, message, type = 'error') {
     const alertEl = document.getElementById(elementId);
     if (!alertEl) return;
@@ -59,17 +53,11 @@ function clearAuthAlert(elementId) {
     alertEl.innerHTML = '';
 }
 
-/**
- * Helper kiểm tra định dạng email
- */
 function isValidEmail(email) {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(String(email).toLowerCase());
 }
 
-/**
- * XỬ LÝ FORM ĐĂNG NHẬP (login.html)
- */
 function initLoginForm() {
     const loginForm = document.getElementById('loginForm');
     if (!loginForm) return;
@@ -84,7 +72,6 @@ function initLoginForm() {
         const email = emailInput.value.trim();
         const password = passwordInput.value;
 
-        // Validation phía client
         if (!email) {
             setAuthAlert('authAlert', 'Vui lòng nhập địa chỉ email của bạn.');
             emailInput.focus();
@@ -103,7 +90,6 @@ function initLoginForm() {
             return;
         }
 
-        // Gọi Backend API
         const submitBtn = loginForm.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang đăng nhập...';
@@ -123,9 +109,6 @@ function initLoginForm() {
     });
 }
 
-/**
- * XỬ LÝ FORM ĐĂNG KÝ (register.html)
- */
 function initRegisterForm() {
     const registerForm = document.getElementById('registerForm');
     if (!registerForm) return;
@@ -144,7 +127,6 @@ function initRegisterForm() {
         const password = passwordInput.value;
         const confirmPassword = confirmPasswordInput.value;
 
-        // Validation phía client
         if (!fullName || fullName.length < 2) {
             setAuthAlert('authAlert', 'Họ và tên phải có ít nhất 2 ký tự.');
             fullNameInput.focus();
@@ -169,7 +151,6 @@ function initRegisterForm() {
             return;
         }
 
-        // Gọi Backend API đăng ký
         const submitBtn = registerForm.querySelector('button[type="submit"]');
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tạo tài khoản...';
@@ -189,9 +170,6 @@ function initRegisterForm() {
     });
 }
 
-/**
- * Nút tự động điền tài khoản demo để trải nghiệm nhanh
- */
 function initDemoLoginButton() {
     const btnDemo = document.getElementById('btnDemoLogin');
     if (!btnDemo) return;

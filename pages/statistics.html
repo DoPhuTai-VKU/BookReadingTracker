@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thống Kê Đọc Sách - Book Reading Tracker</title>
-    <!-- Font Awesome -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Chart.js CDN -->
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/statistics.css">
 </head>
 <body>
 
     <div class="app-layout">
-        <!-- SIDEBAR -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="brand-icon">
@@ -67,9 +67,8 @@
             </div>
         </aside>
 
-        <!-- MAIN WRAPPER -->
         <div class="main-wrapper">
-            <!-- HEADER -->
+
             <header class="main-header">
                 <div class="header-left">
                     <button type="button" id="btnMenuToggle" class="btn-menu-toggle" aria-label="Mở Menu">
@@ -86,9 +85,8 @@
                 </div>
             </header>
 
-            <!-- PAGE CONTAINER -->
             <main class="page-container">
-                <!-- Page Top Header -->
+
                 <div class="content-header">
                     <div>
                         <h2 class="content-header-title">Báo cáo thói quen đọc sách</h2>
@@ -96,7 +94,6 @@
                     </div>
                 </div>
 
-                <!-- Summary Cards -->
                 <div class="stats-summary-grid">
                     <div class="card" style="padding: 1.25rem;">
                         <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">
@@ -127,9 +124,66 @@
                     </div>
                 </div>
 
-                <!-- Charts Grid (2 columns) -->
-                <div class="stats-charts-grid">
-                    <!-- 1. Biểu đồ cột: Số trang đã đọc theo ngày -->
+                <div class="chart-mode-bar">
+                    <div class="chart-tabs">
+                        <button type="button" class="chart-tab-btn active" data-chart-mode="matplotlib">
+                            <i class="fab fa-python"></i> Biểu đồ Python (Matplotlib)
+                        </button>
+                        <button type="button" class="chart-tab-btn" data-chart-mode="chartjs">
+                            <i class="fas fa-chart-line"></i> Biểu đồ tương tác (Chart.js)
+                        </button>
+                    </div>
+                    <span class="badge badge-category">
+                        <i class="fas fa-microchip"></i> Xử lý số liệu: NumPy &amp; Pandas
+                    </span>
+                </div>
+
+                <div id="matplotlibChartsSection" class="stats-charts-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-column" style="color: var(--primary);"></i>
+                                Số trang đã đọc theo ngày (Matplotlib)
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="mpl-chart-img-wrap">
+                                <img id="mplPagesByDayImg" class="mpl-chart-img" alt="Biểu đồ số trang theo ngày">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-pie" style="color: var(--secondary);"></i>
+                                Tỷ lệ sách theo thể loại (Matplotlib)
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="mpl-chart-img-wrap">
+                                <img id="mplCategoriesImg" class="mpl-chart-img" alt="Biểu đồ tỷ lệ thể loại">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stats-full-chart">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-bars-progress" style="color: var(--success);"></i>
+                                Tiến độ hoàn thành từng cuốn sách (Matplotlib)
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="mpl-chart-img-wrap">
+                                <img id="mplBookProgressImg" class="mpl-chart-img" alt="Biểu đồ tiến độ sách">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chartjsChartsSection" class="stats-charts-grid" style="display: none;">
+
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -144,7 +198,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. Biểu đồ tròn: Tỷ lệ sách theo thể loại -->
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -159,7 +212,6 @@
                         </div>
                     </div>
 
-                    <!-- 3. Biểu đồ thanh ngang: Tiến độ hoàn thành từng cuốn sách -->
                     <div class="card stats-full-chart">
                         <div class="card-header">
                             <h3 class="card-title">
@@ -178,7 +230,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/main.js"></script>

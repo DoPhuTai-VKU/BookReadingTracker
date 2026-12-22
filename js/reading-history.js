@@ -8,32 +8,22 @@ document.addEventListener('DOMContentLoaded', () => {
     checkUrlQueryParams();
 });
 
-/**
- * Tải dữ liệu ban đầu cho trang Lịch sử đọc từ API
- */
 async function loadReadingHistoryPage() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
 
-    // Lấy sách và lịch sử đọc từ API
     userBooksList = await StorageService.getBooks();
     allUserLogs = await StorageService.getReadingHistory();
 
-    // Điền danh sách sách vào dropdown bộ lọc và dropdown thêm mới
     populateBookDropdowns(userBooksList);
 
-    // Đặt ngày hôm nay làm giá trị mặc định cho form
     const today = new Date().toISOString().split('T')[0];
     const addDateInput = document.getElementById('addLogDate');
     if (addDateInput) addDateInput.value = today;
 
-    // Render danh sách
     filterAndRenderHistory();
 }
 
-/**
- * Nạp dropdown sách cho bộ lọc và modal
- */
 function populateBookDropdowns(books) {
     const filterSelect = document.getElementById('bookFilterSelect');
     const addSelect = document.getElementById('addLogBookId');
@@ -64,9 +54,6 @@ function populateBookDropdowns(books) {
     }
 }
 
-/**
- * Lọc và render bảng lịch sử đọc
- */
 function filterAndRenderHistory() {
     const selectedBookId = document.getElementById('bookFilterSelect')?.value || 'all';
     const selectedDate = document.getElementById('dateFilterInput')?.value || '';
@@ -80,9 +67,6 @@ function filterAndRenderHistory() {
     renderHistoryTable(filtered);
 }
 
-/**
- * Render bảng danh sách lịch sử đọc
- */
 function renderHistoryTable(logs) {
     const tbody = document.getElementById('readingHistoryTableBody');
     const countBadge = document.getElementById('historyCountBadge');
@@ -139,9 +123,6 @@ function renderHistoryTable(logs) {
     }).join('');
 }
 
-/**
- * Gán sự kiện cho bộ lọc và form
- */
 function initHistoryEventListeners() {
     const bookFilter = document.getElementById('bookFilterSelect');
     const dateFilter = document.getElementById('dateFilterInput');
@@ -158,7 +139,6 @@ function initHistoryEventListeners() {
         });
     }
 
-    // Modal Add Form Change: Khi chọn sách -> hiển thị gợi ý số trang còn lại
     const addSelect = document.getElementById('addLogBookId');
     const addHint = document.getElementById('addRemainingHint');
     if (addSelect && addHint) {
@@ -180,22 +160,16 @@ function initHistoryEventListeners() {
         });
     }
 
-    // Submit Thêm Lịch sử
     const addForm = document.getElementById('addLogForm');
     if (addForm) addForm.addEventListener('submit', handleAddLogSubmit);
 
-    // Submit Sửa Lịch sử
     const editForm = document.getElementById('editLogForm');
     if (editForm) editForm.addEventListener('submit', handleEditLogSubmit);
 
-    // Nút xác nhận xóa trong modal
     const btnConfirmDelete = document.getElementById('btnConfirmDeleteLog');
     if (btnConfirmDelete) btnConfirmDelete.addEventListener('click', executeDeleteLog);
 }
 
-/**
- * Mở modal Thêm Lịch sử
- */
 function openAddLogModal(preselectedBookId = null) {
     if (userBooksList.length === 0) {
         showToast('Bạn chưa có cuốn sách nào trong tủ sách. Vui lòng thêm sách trước!', 'warning');
@@ -212,7 +186,6 @@ function openAddLogModal(preselectedBookId = null) {
     const addDateInput = document.getElementById('addLogDate');
     if (addDateInput) addDateInput.value = today;
 
-    // Refresh lại dropdown sách
     populateBookDropdowns(userBooksList);
 
     if (preselectedBookId) {
@@ -226,9 +199,6 @@ function openAddLogModal(preselectedBookId = null) {
     openModal('addLogModal');
 }
 
-/**
- * Xử lý thêm mới bản ghi đọc sách
- */
 async function handleAddLogSubmit(e) {
     e.preventDefault();
     const currentUser = StorageService.getCurrentUser();
@@ -255,7 +225,6 @@ async function handleAddLogSubmit(e) {
         return;
     }
 
-    // Gọi API thêm bản ghi
     const result = await StorageService.createReadingLog({
         bookId,
         readingDate,
@@ -272,9 +241,6 @@ async function handleAddLogSubmit(e) {
     }
 }
 
-/**
- * Mở modal Chỉnh sửa bản ghi
- */
 function openEditLogModal(logId) {
     const log = allUserLogs.find(l => l.id == logId);
     if (!log) return;
@@ -296,9 +262,6 @@ function openEditLogModal(logId) {
     openModal('editLogModal');
 }
 
-/**
- * Xử lý submit sửa bản ghi
- */
 async function handleEditLogSubmit(e) {
     e.preventDefault();
 
@@ -330,9 +293,6 @@ async function handleEditLogSubmit(e) {
     }
 }
 
-/**
- * Xử lý Xóa bản ghi
- */
 function confirmDeleteLog(logId) {
     const log = allUserLogs.find(l => l.id == logId);
     if (!log) return;
@@ -361,9 +321,6 @@ async function executeDeleteLog() {
     }
 }
 
-/**
- * Kiểm tra query param ?bookId=... từ URL
- */
 function checkUrlQueryParams() {
     const urlParams = new URLSearchParams(window.location.search);
     const bookId = urlParams.get('bookId');

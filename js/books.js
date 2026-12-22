@@ -6,9 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initBookEventListeners();
 });
 
-/**
- * Tải danh sách sách từ API và render
- */
 async function loadUserBooks() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
@@ -18,24 +15,19 @@ async function loadUserBooks() {
     filterAndRenderBooks();
 }
 
-/**
- * Lọc và render danh sách sách ra giao diện
- */
 function filterAndRenderBooks() {
     const searchKeyword = (document.getElementById('searchBookInput')?.value || '').trim().toLowerCase();
     const statusFilter = document.getElementById('statusFilter')?.value || 'all';
     const categoryFilter = document.getElementById('categoryFilter')?.value || 'all';
 
     let filtered = allUserBooks.filter(book => {
-        // Tìm kiếm theo tên sách hoặc tác giả
+
         const matchKeyword = !searchKeyword ||
             book.title.toLowerCase().includes(searchKeyword) ||
             book.author.toLowerCase().includes(searchKeyword);
 
-        // Lọc theo trạng thái
         const matchStatus = statusFilter === 'all' || book.status === statusFilter;
 
-        // Lọc theo thể loại
         const matchCategory = categoryFilter === 'all' || book.category === categoryFilter;
 
         return matchKeyword && matchStatus && matchCategory;
@@ -44,9 +36,6 @@ function filterAndRenderBooks() {
     renderBooksGrid(filtered);
 }
 
-/**
- * Tự động tạo danh sách thể loại cho dropdown bộ lọc
- */
 function populateCategoryFilter(books) {
     const select = document.getElementById('categoryFilter');
     if (!select) return;
@@ -64,9 +53,6 @@ function populateCategoryFilter(books) {
     });
 }
 
-/**
- * Render mảng sách thành các thẻ card
- */
 function renderBooksGrid(books) {
     const container = document.getElementById('booksGridContainer');
     const countBadge = document.getElementById('booksCountBadge');
@@ -153,9 +139,6 @@ function renderBooksGrid(books) {
     }).join('');
 }
 
-/**
- * Gán sự kiện tìm kiếm & lọc
- */
 function initBookEventListeners() {
     const searchInput = document.getElementById('searchBookInput');
     const statusFilter = document.getElementById('statusFilter');
@@ -171,28 +154,22 @@ function initBookEventListeners() {
         categoryFilter.addEventListener('change', () => filterAndRenderBooks());
     }
 
-    // Form thêm sách
     const addBookForm = document.getElementById('addBookForm');
     if (addBookForm) {
         addBookForm.addEventListener('submit', handleAddBookSubmit);
     }
 
-    // Form sửa sách
     const editBookForm = document.getElementById('editBookForm');
     if (editBookForm) {
         editBookForm.addEventListener('submit', handleEditBookSubmit);
     }
 
-    // Nút xác nhận xóa trong modal
     const btnConfirmDelete = document.getElementById('btnConfirmDeleteBook');
     if (btnConfirmDelete) {
         btnConfirmDelete.addEventListener('click', executeDeleteBook);
     }
 }
 
-/**
- * Xử lý thêm sách mới
- */
 function openAddBookModal() {
     const form = document.getElementById('addBookForm');
     if (form) form.reset();
@@ -215,7 +192,6 @@ async function handleAddBookSubmit(e) {
     const category = categoryInput.value.trim();
     const totalPages = parseInt(totalPagesInput.value, 10);
 
-    // Validation
     if (!title || !author || !category) {
         showToast('Vui lòng điền đầy đủ các thông tin bắt buộc!', 'error');
         return;
@@ -226,7 +202,6 @@ async function handleAddBookSubmit(e) {
         return;
     }
 
-    // Gọi Backend API
     const result = await StorageService.createBook({
         title,
         author,
@@ -243,9 +218,6 @@ async function handleAddBookSubmit(e) {
     }
 }
 
-/**
- * Xử lý sửa sách
- */
 function openEditBookModal(bookId) {
     const book = allUserBooks.find(b => b.id == bookId);
     if (!book) return;
@@ -298,9 +270,6 @@ async function handleEditBookSubmit(e) {
     }
 }
 
-/**
- * Xử lý xóa sách
- */
 function confirmDeleteBook(bookId) {
     const book = allUserBooks.find(b => b.id == bookId);
     if (!book) return;

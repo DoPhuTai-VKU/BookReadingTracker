@@ -1,7 +1,5 @@
 const StorageService = {
-    // ==========================================
-    // 1. QUẢN LÝ PHIÊN ĐĂNG NHẬP (SESSION)
-    // ==========================================
+
     getCurrentUser() {
         try {
             const data = localStorage.getItem('brt_current_user');
@@ -23,7 +21,6 @@ const StorageService = {
         localStorage.removeItem('brt_current_user');
     },
 
-    // Hàm tiện ích tạo header cho các yêu cầu fetch
     _getHeaders() {
         const currentUser = this.getCurrentUser();
         const headers = {
@@ -35,9 +32,6 @@ const StorageService = {
         return headers;
     },
 
-    // ==========================================
-    // 2. CÁC API XÁC THỰC (AUTH API)
-    // ==========================================
     async login(email, password) {
         try {
             const res = await fetch('/api/auth/login', {
@@ -104,9 +98,6 @@ const StorageService = {
         }
     },
 
-    // ==========================================
-    // 3. CÁC API QUẢN LÝ SÁCH (BOOK API)
-    // ==========================================
     async getBooks() {
         try {
             const res = await fetch('/api/books', {
@@ -166,9 +157,6 @@ const StorageService = {
         }
     },
 
-    // ==========================================
-    // 4. CÁC API NHẬT KÝ ĐỌC SÁCH 
-    // ==========================================
     async getReadingHistory() {
         try {
             const res = await fetch('/api/reading-history', {
@@ -228,9 +216,6 @@ const StorageService = {
         }
     },
 
-    // ==========================================
-    // 5. CÁC API THỐNG KÊ
-    // ==========================================
     async getDashboardStats() {
         try {
             const res = await fetch('/api/dashboard/stats', {
@@ -258,8 +243,21 @@ const StorageService = {
             console.error('Lỗi khi tải thống kê phân tích:', error);
             return null;
         }
+    },
+
+    async getMatplotlibCharts() {
+        try {
+            const res = await fetch('/api/statistics/matplotlib', {
+                method: 'GET',
+                headers: this._getHeaders(),
+                credentials: 'include'
+            });
+            return await res.json();
+        } catch (error) {
+            console.error('Lỗi khi tải biểu đồ Matplotlib:', error);
+            return null;
+        }
     }
 };
-
 
 window.StorageService = StorageService;

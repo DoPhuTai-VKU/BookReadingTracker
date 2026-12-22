@@ -1,8 +1,3 @@
-/* ===================================================================
-   BOOKS MANAGEMENT STYLES (css/books.css)
-   =================================================================== */
-
-/* TOOLBAR: SEARCH & FILTERS */
 .books-toolbar {
     background-color: var(--bg-card);
     border-radius: var(--radius-lg);
@@ -72,7 +67,6 @@
     border-color: var(--primary);
 }
 
-/* BOOKS GRID */
 .books-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));

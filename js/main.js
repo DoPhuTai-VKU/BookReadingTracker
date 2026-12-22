@@ -1,13 +1,12 @@
-// Route Guard: Kiểm tra người dùng đã đăng nhập chưa
 (function checkAuthGuard() {
-    // Nếu đang ở trang login hoặc register thì auth.js sẽ xử lý
+
     const path = window.location.pathname.toLowerCase();
     const isAuthPage = path.includes('login.html') || path.includes('register.html');
 
     if (!isAuthPage) {
         const currentUser = StorageService.getCurrentUser();
         if (!currentUser) {
-            // Chưa đăng nhập -> Chuyển hướng về login
+
             const prefix = path.includes('/pages/') ? '' : 'pages/';
             window.location.href = prefix + 'login.html';
         }
@@ -20,17 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initLogoutButtons();
 });
 
-/**
-    khởi tạo giao diện
- */
 function initAppShell() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
 
-    // Cập nhật tên và avatar người dùng ở Header và Sidebar
     const userInitials = getInitials(currentUser.fullName || 'User');
 
-    // Mini user card ở Sidebar
     const miniName = document.getElementById('sidebarUserName');
     const miniEmail = document.getElementById('sidebarUserEmail');
     const miniAvatar = document.getElementById('sidebarUserAvatar');
@@ -38,19 +32,14 @@ function initAppShell() {
     if (miniEmail) miniEmail.textContent = currentUser.email;
     if (miniAvatar) miniAvatar.textContent = userInitials;
 
-    // Header user info
     const headerName = document.getElementById('headerUserName');
     const headerAvatar = document.getElementById('headerUserAvatar');
     if (headerName) headerName.textContent = currentUser.fullName;
     if (headerAvatar) headerAvatar.textContent = userInitials;
 
-    // Active state cho Sidebar navigation item
     highlightActiveNavLink();
 }
 
-/**
- * Highlight nav-item tương ứng với trang hiện tại
- */
 function highlightActiveNavLink() {
     const currentPath = window.location.pathname.toLowerCase();
     const navItems = document.querySelectorAll('.nav-item');
@@ -68,9 +57,6 @@ function highlightActiveNavLink() {
     });
 }
 
-/**
- * Lấy ký tự viết tắt đại diện cho avatar
- */
 function getInitials(name) {
     if (!name) return 'U';
     const parts = name.trim().split(' ');
@@ -78,9 +64,6 @@ function getInitials(name) {
     return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
 }
 
-/**
- * Xử lý mobile menu drawer
- */
 function initMobileMenu() {
     const toggleBtn = document.getElementById('btnMenuToggle');
     const sidebar = document.querySelector('.sidebar');
@@ -105,9 +88,6 @@ function initMobileMenu() {
     }
 }
 
-/**
- * Đăng xuất tài khoản
- */
 function initLogoutButtons() {
     const logoutBtns = document.querySelectorAll('.btn-logout, #btnLogout');
     logoutBtns.forEach(btn => {
@@ -126,11 +106,6 @@ function initLogoutButtons() {
     });
 }
 
-/**
- * ===================================================================
- * TOAST NOTIFICATION SYSTEM
- * ===================================================================
- */
 function showToast(message, type = 'info', title = '') {
     let container = document.querySelector('.toast-container');
     if (!container) {
@@ -171,12 +146,10 @@ function showToast(message, type = 'info', title = '') {
 
     container.appendChild(toast);
 
-    // Kích hoạt animation xuất hiện
     requestAnimationFrame(() => {
         toast.classList.add('show');
     });
 
-    // Tự biến mất sau 3.5s
     setTimeout(() => {
         toast.classList.remove('show');
         setTimeout(() => {
@@ -185,11 +158,6 @@ function showToast(message, type = 'info', title = '') {
     }, 3500);
 }
 
-/**
- * ===================================================================
- * MODAL HELPERS
- * ===================================================================
- */
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
@@ -204,7 +172,6 @@ function closeModal(modalId) {
     document.body.style.overflow = '';
 }
 
-// Global modal close handlers on click backdrop or close button
 document.addEventListener('click', (e) => {
     if (e.target.classList.contains('modal-backdrop')) {
         e.target.classList.remove('show');

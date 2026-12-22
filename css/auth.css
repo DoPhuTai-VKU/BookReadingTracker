@@ -1,7 +1,3 @@
-/* ===================================================================
-   AUTHENTICATION STYLES (css/auth.css)
-   =================================================================== */
-
 .auth-body {
     min-height: 100vh;
     display: flex;
@@ -65,7 +61,6 @@
     margin-top: 0.35rem;
 }
 
-/* INPUT WITH ICON & TOGGLE PASSWORD */
 .input-group {
     position: relative;
     display: flex;
@@ -100,7 +95,6 @@
     color: var(--text-primary);
 }
 
-/* AUTH BUTTON */
 .btn-auth-submit {
     width: 100%;
     padding: 0.8rem;
@@ -110,7 +104,6 @@
     border-radius: var(--radius-sm);
 }
 
-/* DIVIDER */
 .auth-divider {
     display: flex;
     align-items: center;
@@ -133,7 +126,6 @@
     padding: 0 0.85rem;
 }
 
-/* DEMO BUTTON */
 .btn-demo-fill {
     width: 100%;
     display: flex;
@@ -155,7 +147,6 @@
     border-color: var(--primary-hover);
 }
 
-/* FOOTER */
 .auth-footer {
     text-align: center;
     margin-top: 1.75rem;
@@ -174,7 +165,6 @@
     color: var(--primary-hover);
 }
 
-/* ALERT MESSAGES */
 .auth-alert {
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);

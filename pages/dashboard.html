@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Book Reading Tracker</title>
-    <!-- Font Awesome -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Chart.js CDN -->
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
 </head>
 <body>
 
     <div class="app-layout">
-        <!-- SIDEBAR -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="brand-icon">
@@ -67,9 +67,8 @@
             </div>
         </aside>
 
-        <!-- MAIN WRAPPER -->
         <div class="main-wrapper">
-            <!-- HEADER -->
+
             <header class="main-header">
                 <div class="header-left">
                     <button type="button" id="btnMenuToggle" class="btn-menu-toggle" aria-label="Mở Menu">
@@ -86,9 +85,8 @@
                 </div>
             </header>
 
-            <!-- PAGE CONTENT CONTAINER -->
             <main class="page-container">
-                <!-- Welcome Banner -->
+
                 <div class="welcome-banner">
                     <div class="welcome-text">
                         <h2>Xin chào, <span id="welcomeUserName">bạn</span>! 📚</h2>
@@ -104,7 +102,6 @@
                     </div>
                 </div>
 
-                <!-- 4 Overview Stats Cards -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon books">
@@ -147,9 +144,8 @@
                     </div>
                 </div>
 
-                <!-- Main Grid: Chart & Currently Reading -->
                 <div class="dashboard-grid">
-                    <!-- Chart Column -->
+
                     <div class="card">
                         <div class="card-header">
                             <div class="card-title">
@@ -165,7 +161,6 @@
                         </div>
                     </div>
 
-                    <!-- Currently Reading Column -->
                     <div class="card">
                         <div class="card-header">
                             <div class="card-title">
@@ -176,13 +171,12 @@
                         </div>
                         <div class="card-body">
                             <div id="currentlyReadingList">
-                                <!-- Dynamic Rendered by dashboard.js -->
+
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Recent Reading Logs Table -->
                 <div class="card">
                     <div class="card-header">
                         <div class="card-title">
@@ -203,7 +197,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="recentLogsTableBody">
-                                    <!-- Dynamic Rendered by dashboard.js -->
+
                                 </tbody>
                             </table>
                         </div>
@@ -213,7 +207,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/main.js"></script>

@@ -7,13 +7,11 @@ class User(db.Model):
     __tablename__ = 'users'
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    full_name = db.Column(db.String(100), nullable=False)        
-    email = db.Column(db.String(120), unique=True, nullable=False) 
+    full_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Quan hệ: 1 User có nhiều Book và nhiều ReadingHistory
-    # cascade='all, delete-orphan': Khi xóa user thì tự động xóa hết sách và lịch sử của user đó
     books = db.relationship('Book', backref='user', cascade='all, delete-orphan', lazy=True)
     reading_logs = db.relationship('ReadingHistory', backref='user', cascade='all, delete-orphan', lazy=True)
 
@@ -25,27 +23,24 @@ class User(db.Model):
             'createdAt': self.created_at.strftime('%Y-%m-%d %H:%M:%S') if self.created_at else ''
         }
 
-
 class Book(db.Model):
     __tablename__ = 'books'
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     title = db.Column(db.String(255), nullable=False)
-    author = db.Column(db.String(150), nullable=False)       
+    author = db.Column(db.String(150), nullable=False)
     category = db.Column(db.String(100), nullable=False)
-    total_pages = db.Column(db.Integer, nullable=False)    
+    total_pages = db.Column(db.Integer, nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Quan hệ: 1 Book có nhiều lần đọc trong ReadingHistory
     reading_logs = db.relationship('ReadingHistory', backref='book', cascade='all, delete-orphan', lazy=True)
 
     def get_progress(self):
-        # Tính tổng số trang từ các bản ghi lịch sử đọc của sách này
+
         read_pages = sum(log.pages_read for log in self.reading_logs)
         total = self.total_pages if self.total_pages > 0 else 1
-        
-        # Số trang đã đọc không được vượt quá tổng số trang
+
         capped_read = min(read_pages, total)
         percent = min(100, round((capped_read / total) * 100))
         status = 'Đã hoàn thành' if capped_read >= total else 'Đang đọc'
@@ -72,7 +67,6 @@ class Book(db.Model):
             'status': progress['status'],
             'createdAt': self.created_at.strftime('%Y-%m-%d %H:%M:%S') if self.created_at else ''
         }
-
 
 class ReadingHistory(db.Model):
     __tablename__ = 'reading_history'

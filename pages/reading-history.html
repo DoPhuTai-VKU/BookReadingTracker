@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lịch Sử Đọc Sách - Book Reading Tracker</title>
-    <!-- Font Awesome -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Stylesheets -->
+
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/reading-history.css">
 </head>
 <body>
 
     <div class="app-layout">
-        <!-- SIDEBAR -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="brand-icon">
@@ -65,9 +65,8 @@
             </div>
         </aside>
 
-        <!-- MAIN WRAPPER -->
         <div class="main-wrapper">
-            <!-- HEADER -->
+
             <header class="main-header">
                 <div class="header-left">
                     <button type="button" id="btnMenuToggle" class="btn-menu-toggle" aria-label="Mở Menu">
@@ -84,9 +83,8 @@
                 </div>
             </header>
 
-            <!-- PAGE CONTAINER -->
             <main class="page-container">
-                <!-- Content Top Header -->
+
                 <div class="content-header">
                     <div>
                         <h2 class="content-header-title">Lịch sử quá trình đọc <span id="historyCountBadge" class="badge badge-category" style="font-size: 0.85rem; vertical-align: middle;">0 bản ghi</span></h2>
@@ -97,7 +95,6 @@
                     </button>
                 </div>
 
-                <!-- Toolbar: Filter by Book and Date -->
                 <div class="history-toolbar">
                     <div class="history-filters">
                         <select id="bookFilterSelect" class="form-control" style="width: auto; min-width: 240px; cursor: pointer;">
@@ -115,7 +112,6 @@
                     </div>
                 </div>
 
-                <!-- Table Card -->
                 <div class="card">
                     <div class="card-body" style="padding: 0;">
                         <div class="table-responsive">
@@ -130,7 +126,7 @@
                                     </tr>
                                 </thead>
                                 <tbody id="readingHistoryTableBody">
-                                    <!-- Rendered by reading-history.js -->
+
                                 </tbody>
                             </table>
                         </div>
@@ -140,9 +136,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: THÊM LƯỢT ĐỌC SÁCH
-         ========================================== -->
     <div id="addLogModal" class="modal-backdrop">
         <div class="modal-box">
             <div class="modal-header">
@@ -154,7 +147,7 @@
                     <div class="form-group">
                         <label for="addLogBookId" class="form-label">Chọn cuốn sách <span class="required">*</span></label>
                         <select id="addLogBookId" class="form-control" required>
-                            <!-- Rendered by js -->
+
                         </select>
                         <div id="addRemainingHint" class="hint-remaining-pages"></div>
                     </div>
@@ -182,9 +175,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: CHỈNH SỬA LƯỢT ĐỌC SÁCH
-         ========================================== -->
     <div id="editLogModal" class="modal-backdrop">
         <div class="modal-box">
             <div class="modal-header">
@@ -224,9 +214,6 @@
         </div>
     </div>
 
-    <!-- ==========================================
-         MODAL: XÁC NHẬN XÓA LƯỢT ĐỌC
-         ========================================== -->
     <div id="deleteLogModal" class="modal-backdrop">
         <div class="modal-box" style="max-width: 440px;">
             <div class="modal-header">
@@ -243,7 +230,6 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="../js/storage.js"></script>
     <script src="../js/data.js"></script>
     <script src="../js/main.js"></script>

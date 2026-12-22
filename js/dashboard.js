@@ -4,43 +4,31 @@ document.addEventListener('DOMContentLoaded', () => {
     loadDashboardData();
 });
 
-/**
- * Tải và hiển thị toàn bộ số liệu trên Dashboard từ API
- */
 async function loadDashboardData() {
     const currentUser = StorageService.getCurrentUser();
     if (!currentUser) return;
 
-    // Cập nhật tên chào mừng
     const welcomeName = document.getElementById('welcomeUserName');
     if (welcomeName) {
         welcomeName.textContent = currentUser.fullName;
     }
 
-    // Lấy thống kê từ Backend API
     const stats = await StorageService.getDashboardStats();
     if (!stats) return;
 
-    // Cập nhật các thẻ số liệu
     animateNumber('statTotalBooks', stats.totalBooks);
     animateNumber('statCompletedBooks', stats.completedBooks);
     animateNumber('statTotalPages', stats.totalPagesRead);
     animateNumber('statReadingDays', stats.uniqueReadingDays);
 
-    // Render danh sách sách đang đọc gần đây
     renderCurrentlyReadingBooks(stats.currentlyReading || []);
 
-    // Render bảng hoạt động đọc gần nhất
     renderRecentLogs(stats.recentLogs || []);
 
-    // Lấy lịch sử để vẽ biểu đồ
     const logs = await StorageService.getReadingHistory();
     renderReadingTrendChart(logs);
 }
 
-/**
- * Hiệu ứng nhảy số đẹp mắt
- */
 function animateNumber(elementId, targetNumber) {
     const element = document.getElementById(elementId);
     if (!element) return;
@@ -67,9 +55,6 @@ function animateNumber(elementId, targetNumber) {
     }, stepTime);
 }
 
-/**
- * Render danh sách sách đang đọc
- */
 function renderCurrentlyReadingBooks(readingBooks) {
     const container = document.getElementById('currentlyReadingList');
     if (!container) return;
@@ -114,9 +99,6 @@ function renderCurrentlyReadingBooks(readingBooks) {
     `).join('');
 }
 
-/**
- * Render các lần đọc sách gần đây nhất
- */
 function renderRecentLogs(logs) {
     const tbody = document.getElementById('recentLogsTableBody');
     if (!tbody) return;
@@ -150,27 +132,21 @@ function renderRecentLogs(logs) {
     }).join('');
 }
 
-/**
- * Vẽ biểu đồ số trang đọc theo ngày bằng Chart.js
- */
 function renderReadingTrendChart(logs) {
     const canvas = document.getElementById('readingTrendChart');
     if (!canvas) return;
 
-    // Nhóm số trang theo ngày
     const pagesByDate = {};
     (logs || []).forEach(log => {
         const date = log.readingDate;
         pagesByDate[date] = (pagesByDate[date] || 0) + (parseInt(log.pagesRead, 10) || 0);
     });
 
-    // Lấy 7 ngày gần nhất (sắp xếp tăng dần theo thời gian)
     let sortedDates = Object.keys(pagesByDate).sort();
     if (sortedDates.length > 7) {
         sortedDates = sortedDates.slice(-7);
     }
 
-    // Nếu chưa có dữ liệu nào, tạo danh sách 7 ngày trống gần đây
     if (sortedDates.length === 0) {
         const today = new Date();
         for (let i = 6; i >= 0; i--) {
@@ -184,7 +160,7 @@ function renderReadingTrendChart(logs) {
 
     const labels = sortedDates.map(dateStr => {
         const parts = dateStr.split('-');
-        return `${parts[2]}/${parts[1]}`; // dd/mm
+        return `${parts[2]}/${parts[1]}`;
     });
 
     const dataPoints = sortedDates.map(d => pagesByDate[d] || 0);
